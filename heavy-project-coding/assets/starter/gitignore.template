@@ -1,0 +1,59 @@
+# Copy to .gitignore at the start of the project. Remove lines that do not apply.
+
+# Secrets and local config (never push)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+serviceAccount*.json
+*-credentials.json
+.claude/settings.local.json
+
+# Dependencies
+node_modules/
+vendor/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Build output and caches (push only if the host needs it, for example GitHub Pages)
+dist/
+build/
+.next/
+out/
+.cache/
+.parcel-cache/
+coverage/
+*.tsbuildinfo
+
+# Logs and temp
+*.log
+npm-debug.log*
+tmp/
+.audit-backup/
+
+# Local data and backups (real student or customer data must never be in git)
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.dump
+*.zip
+*.rar
+*.7z
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Hosting tools
+.vercel/
+.netlify/
+.firebase/
+supabase/.temp/
+supabase/.branches/

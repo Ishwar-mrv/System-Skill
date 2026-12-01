@@ -1,0 +1,143 @@
+/* Design tokens and base styles. Copy to the project, then replace the BRAND values.
+   Keep the structure. Components use only these variables.
+   Check text contrast (4.5:1) after changing colors. Not rendered in a browser here, test it. */
+
+:root {
+  /* BRAND: replace with the project's colors */
+  --color-primary: #0f2a4a;
+  --color-primary-hover: #0b2038;
+  --color-on-primary: #ffffff;
+  --color-accent: #c9a24b;      /* fills and accents only, not text on white */
+  --color-on-accent: #14202e;
+
+  --color-surface: #ffffff;
+  --color-surface-alt: #f7f8fa;
+  --color-text: #14202e;
+  --color-muted: #5b6b7d;
+  --color-border: #e3e7ec;
+
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-info: #1d4ed8;
+
+  /* Fonts: Latin first, Devanagari second, then system. Self-host the WOFF2 files. */
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-display: var(--font-sans);   /* optional: "Fraunces", Georgia, serif */
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale (fluid) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2.2vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.6vw, 3.5rem);
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+  --leading-deva: 1.75;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06);
+  --shadow-md: 0 4px 12px rgb(16 24 40 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(16 24 40 / 0.12);
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* Layout */
+  --container: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --touch: 2.75rem;
+}
+
+/* Self-hosted variable font example (WOFF2 subset to Latin + Devanagari):
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+Add a metric-matched fallback with size-adjust and ascent/descent overrides.
+Compute the numbers with a tool (Capsize, Fontaine, next/font), do not guess. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-4xl); letter-spacing: -0.02em; }
+h2 { font-size: var(--text-3xl); letter-spacing: -0.015em; }
+h3 { font-size: var(--text-2xl); letter-spacing: -0.01em; }
+h4 { font-size: var(--text-xl); }
+
+p { margin: 0 0 var(--space-4); max-width: 70ch; }
+a { color: var(--color-primary); text-underline-offset: 0.2em; }
+small { font-size: var(--text-sm); color: var(--color-muted); }
+code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { font-size: 1rem; }   /* 16px minimum stops iOS zoom on focus */
+
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Hindi / Devanagari: more line height, no letter-spacing, no hyphenation */
+:lang(hi) { line-height: var(--leading-deva); letter-spacing: 0; hyphens: none; }
+:lang(hi) :is(h1, h2, h3, h4), :is(h1, h2, h3, h4):lang(hi) { line-height: 1.4; letter-spacing: 0; }
+
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
