@@ -54,7 +54,40 @@ heavy-project-coding/
 ```
 
 ## Install
+
+### Windows Terminal (PowerShell)
+Run directly inside any project folder (installs for Claude Code, Antigravity/Agents, Cursor, and Copilot):
+```powershell
+irm https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.ps1 | iex
+```
+With options (hooks, starter `docs/`, specific tool):
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.ps1))) -Tool all -Hooks -Docs
+```
+Install globally across all projects (`~/.claude/skills/` and `~/.agents/skills/`):
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.ps1))) -Global
+```
+From a local clone:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Project C:\path\to\your-project -Tool all -Hooks -Docs
+```
+Parameters: `-Tool claude|antigravity|agents|cursor|copilot|codex|all`, `-Project <path>`, `-Global`, `-Lite`, `-Hooks`, `-Docs`, `-Force`.
+
+### macOS / Linux / Git Bash
+```bash
+curl -fsSL https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.sh | bash
+```
+With options or from a local clone:
+```bash
+bash install.sh --project /path/to/your-project --tool all --hooks --docs
+bash install.sh --global --tool claude,antigravity
+```
+
+### Manual
 - **Claude Code**: copy `heavy-project-coding/` into `~/.claude/skills/` (global) or `<project>/.claude/skills/` (per project).
+- **Antigravity / Agents / Codex**: copy `heavy-project-coding/` into `~/.agents/skills/` (global) or `<project>/.agents/skills/` and `AGENTS.md` to project root.
+- **Cursor / Copilot**: copy `AGENTS.md` to `.cursorrules` or `.github/copilot-instructions.md`.
 - **Claude.ai**: zip the `heavy-project-coding` folder and upload via Settings > Skills.
 
 ## Honest note
