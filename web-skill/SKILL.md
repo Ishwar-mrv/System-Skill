@@ -1,9 +1,9 @@
 ---
-name: heavy-project-coding
-description: Universal workflow for fast, correct, secure coding in any language or stack, for existing or new projects. Use whenever the user wants to fix a bug, debug an error, add a feature, refactor, review, audit or scan a project, or build a complete website or app from scratch (plan, research, premium UI/UX, fonts, build, deploy), even if they only say "fix this", "isme error aa raha hai", "website banao", "app banao" or "project check karo". Also covers authentication, authorization, roles and profile systems, Supabase and SQL (migrations, RLS), security checks, sub-agents and token saving, researching docs or GitHub repos before coding, and keeping project docs in sync after every edit.
+name: web-skill
+description: Universal workflow for fast, correct, secure coding in any language or stack, for existing or new projects. Use whenever the user wants to fix a bug, debug an error, add a feature, refactor, review, audit or scan a project, or build a complete website or app from scratch (plan, research, premium UI/UX, fonts, build, deploy), even if they only say "fix this", "isme error aa raha hai", "website banao", "app banao" or "project check karo". Also covers authentication, authorization, roles and profile systems, Supabase and SQL (migrations, RLS), security checks, sub-agents and token saving, Replit-style plan cards, tasks and checkpoints, researching docs or GitHub repos before coding, and keeping project docs in sync after every edit.
 ---
 
-# Heavy Project Coding (any stack)
+# Web-Skill (any stack)
 
 Goal: solve the **real** problem with the **smallest correct change**, and prove it works.
 Speed = less reading, less guessing, less rework. Never speed by skipping verification.
@@ -97,6 +97,10 @@ Rules fade in long chats and small models lose long files. Counter it: one task 
 
 Never run `git push` unless the user's latest message says to push. Never force-push, never push straight to main (except a tiny safe change the user approved), never delete branches, rewrite history or use `--no-verify` without a yes. Never push secrets, real student or customer data, `node_modules`, build output, logs, backups, databases or files over 5 MB; keep `.gitignore` from the start. Commit small and by file name, message `type: short summary`, no emoji. Push only when the task is verified, preflight passed and docs are updated. Before each task check the branch: for features, bug fixes with logic, refactors, migrations, auth or security changes, dependency changes and audit fixes, suggest a branch in one line and wait for the yes. A repo connected to Vercel or Netlify deploys main to production, so use a branch there. Details and hooks: `references/git-and-github.md`, `assets/starter/gitignore.template`, `scripts/install-hooks.sh`.
 
+## 0o. Plan cards, tasks and checkpoints (Replit-style)
+
+Work like an agent builder. Plan first and get approval. Cut the goal into small tasks, each with a plan card in docs/TASKS.md (why, done when, out of scope, needs, steps, test). Run each task on its own branch (`git worktree` for parallel work; start with 2 tasks, never more than 3). Review before apply: test the result, read the diff, check the done-when list, then merge. After each verified slice create a checkpoint with `scripts/checkpoint.sh create "name"` (a local git tag, pushed only with the user's yes). To go back run `checkpoint.sh rollback-plan <name>`, tell the user what is lost (a code rollback does not undo the database), prefer a new branch or `git revert`, and use `git reset --hard` only with a clear yes after making a backup branch. Test the real user path in a browser when a tool exists, otherwise write "not verified in a browser". Review your own diff before saying done. Match effort to the task: light and fast for small edits, planned and deep for auth, payments, database and architecture. Work on the dev or local database only. On Replit use `assets/starter/replit.md`. Details: `references/replit-agent-workflow.md`.
+
 ## 1. Detect the stack in under 60 seconds
 
 Look at root files, then read `references/stack-detection.md` to map fingerprints to stack, run/test/build commands.
@@ -118,6 +122,7 @@ Then load ONLY the matching reference:
 | Fonts, type scale, Hindi text, font loading | `references/typography.md`, `assets/starter/tokens.css` |
 | Any UI, page, component, colors, icons, animation, layout | `references/ui-ux.md` |
 | Small or weak model, long chat, handoff, reminder, enforcement hook | `assets/lite/README.md`, `scripts/preflight.sh`, `scripts/install-hooks.sh` |
+| Plan card, task isolation, checkpoints, rollback, Replit-style workflow, replit.md | `references/replit-agent-workflow.md`, `scripts/checkpoint.sh`, `assets/starter/replit.md` |
 | Commit, branch, push, GitHub, .gitignore, what not to push | `references/git-and-github.md`, `assets/starter/gitignore.template`, `scripts/install-hooks.sh` |
 | Docs upkeep after any edit or feature, folder structure, change map | `references/docs-maintenance.md`, `assets/docs-templates/`, `scripts/docs-check.sh` |
 | Supabase, SQL, migrations, RLS, any backend feature on Supabase | `references/supabase.md` |
