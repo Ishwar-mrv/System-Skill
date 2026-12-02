@@ -25,6 +25,7 @@ Follow every line. If unsure, ask ONE short question.
 | Supabase or SQL | cards/supabase.md |
 | build a whole website or app | cards/build-site.md |
 | commit, branch or push to GitHub | cards/git-push.md |
+| plan a big job, split into tasks, save a checkpoint, go back | cards/tasks-checkpoints.md |
 | scan or review a whole project | cards/audit.md |
 No card fits: use only the rules above.
 

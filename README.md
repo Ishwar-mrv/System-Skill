@@ -1,104 +1,53 @@
-# Heavy Project Coding Skill
+# Web-Skill
 
-A universal Claude skill for fast, correct coding in large codebases, any language or stack.
-
-## What it does
-Makes Claude follow a disciplined loop: **Orient -> Locate -> Understand -> Edit -> Verify -> Report**, with search-first reading, root-cause debugging, smallest-diff edits and honest verification.
-
-## Other AI tools
-
-For Cursor, Copilot, ChatGPT, Gemini and other agents, use `AGENTS.md` in the repo root. It is the same workflow in one short file.
-
-## Small models and long chats
-
-Use the lite pack in `heavy-project-coding/assets/lite/`: a 40-line `AGENTS-lite.md`, one 10-line task card per job, a handoff template for new chats, and a git hook (`scripts/install-hooks.sh`) that runs `preflight.sh` on every commit. See `assets/lite/README.md`.
-
-## When the AI forgets the rules
-
-See `REMINDERS.md` for paste-ready reminders and automatic options (Claude Code hook, `CLAUDE.md`, `AGENTS.md`). The skill also has a self-check and a "reminder" trigger built in.
-
-## Structure
-```
-heavy-project-coding/
-  SKILL.md                  # core workflow (always loaded)
-  references/               # loaded only when needed
-    stack-detection.md
-    web-frontend.md
-    backend.md
-    data-and-cloud.md
-    mobile-and-other.md
-    debug-playbook.md
-    project-docs.md           # plan gate, docs list and templates
-    agents-and-tokens.md      # sub-agent limits, token saving
-    research-first.md         # how to use docs, websites and GitHub before coding
-    security.md               # secure coding checklist, platform checks, reporting
-    ui-ux.md                  # premium UI/UX rules, palettes, icons, motion, anti-slop
-    build-mode.md             # plan then build a complete premium website or app
-    auth-and-profiles.md      # authentication, authorization, profile system, test matrix
-    typography.md             # fonts, pairings, loading, Hindi text rules
-    git-and-github.md         # what to push, when, branch decision table, push rules
-    docs-maintenance.md       # keep docs in sync: folder structure, change map, workflow
-    supabase.md               # read the SQL first, migrations, RLS, client rules
-    project-audit.md          # scan a built project, report issues, fix in order
-  scripts/
-    preflight.sh              # finish-line check on changed files only, blocks secrets
-    install-hooks.sh          # git hooks: pre-commit, commit-msg, pre-push
-    quick-scan.sh             # read-only fast scan (needs bash)
-    docs-check.sh             # checks docs exist and match the latest change (needs bash)
-  assets/
-    lite/                     # AGENTS-lite, task cards, handoff and reminder for small models
-    starter/gitignore.template  # .gitignore to copy at project start
-    starter/tokens.css        # design tokens and base styles to copy into a new project
-    docs-templates/           # starter docs: PLAN, TASKS, CHANGELOG, DESIGN, ... features/
-    speed-toolkit.md
-```
+Universal coding workflow, security rules, and git safety scripts for AI coding tools (Claude Code, Codex, Antigravity, Cursor, GitHub Copilot).
 
 ## Install
 
 ### Windows Terminal (PowerShell)
-Run directly inside any project folder (installs for Claude Code, Antigravity/Agents, Cursor, and Copilot):
 ```powershell
-irm https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Global
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Project . -Rules -Docs -Hooks
 ```
-With options (hooks, starter `docs/`, specific tool):
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.ps1))) -Tool all -Hooks -Docs
-```
-Install globally across all projects (`~/.claude/skills/` and `~/.agents/skills/`):
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.ps1))) -Global
-```
-From a local clone:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Project C:\path\to\your-project -Tool all -Hooks -Docs
-```
-Parameters: `-Tool claude|antigravity|agents|cursor|copilot|codex|all`, `-Project <path>`, `-Global`, `-Lite`, `-Hooks`, `-Docs`, `-Force`.
 
-### macOS / Linux / Git Bash
+### Mac / Linux / WSL / Git Bash
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.sh | bash
-```
-With options or from a local clone:
-```bash
-bash install.sh --project /path/to/your-project --tool all --hooks --docs
-bash install.sh --global --tool claude,antigravity
+curl -fsSLO https://raw.githubusercontent.com/Ishwar-mrv/System-Skill/main/install.sh
+bash install.sh --global
+bash install.sh --project . --rules --docs --hooks
 ```
 
-### Manual
-- **Claude Code**: copy `heavy-project-coding/` into `~/.claude/skills/` (global) or `<project>/.claude/skills/` (per project).
-- **Antigravity / Agents / Codex**: copy `heavy-project-coding/` into `~/.agents/skills/` (global) or `<project>/.agents/skills/` and `AGENTS.md` to project root.
-- **Cursor / Copilot**: copy `AGENTS.md` to `.cursorrules` or `.github/copilot-instructions.md`.
-- **Claude.ai**: zip the `heavy-project-coding` folder and upload via Settings > Skills.
+### Options
+| Flag | What it does |
+|---|---|
+| `-Tool` / `--tool` | `claude`, `codex`, `antigravity`, `cursor`, `copilot`, or `all` (default: `all`) |
+| `-Global` / `--global` | Install for all projects |
+| `-Project` / `--project` | Target project folder (default: `.`) |
+| `-Rules` / `--rules` | Project only: add `AGENTS.md`, `CLAUDE.md`, or `copilot-instructions.md` |
+| `-Lite` / `--lite` | With `-Rules`/`--rules`: use short `AGENTS-lite.md` + `cards/` for small models |
+| `-Docs` / `--docs` | Project only: copy starter `docs/` templates and `.gitignore` if missing |
+| `-Hooks` / `--hooks` | Project only: install `pre-commit`, `commit-msg`, and `pre-push` git hooks (requires Git + Bash) |
+| `-Force` / `--force` | Replace existing files (backs up old copy first; never overwrites `.claude/settings.json`) |
+| `-DryRun` / `--dry-run` | Preview changes without modifying files |
+| `-Ref` / `--ref` | Pin a git branch or tag (e.g. `v1.0.0`) |
 
-## Honest note
-A skill improves workflow and consistency, not raw intelligence. Best results come with an agentic tool (Claude Code) that can read files, edit them and run commands.
+## Skill paths (manual copy)
 
-## Contributing
-Add a new stack by creating a file in `references/` and a row in the routing table in `SKILL.md`. Keep SKILL.md under 500 lines.
+Copy `web-skill/` into your tool's skills folder and restart the tool:
 
-## Credits
+| Tool | Project | Global |
+|---|---|---|
+| Claude Code | `.claude/skills/web-skill/` | `~/.claude/skills/web-skill/` |
+| Codex / Cursor | `.agents/skills/web-skill/` | `~/.agents/skills/web-skill/` |
+| Antigravity | `.agents/skills/web-skill/` | `~/.gemini/config/skills/web-skill/` |
+| GitHub Copilot | `.github/skills/web-skill/` | `~/.copilot/skills/web-skill/` |
+| Claude.ai | Zip `web-skill/` and upload in Settings > Skills | — |
 
-Created by Ishwar Singh, written with help from Claude (Anthropic).
+## What's inside
+- `web-skill/`: `SKILL.md` workflow, `references/` (stack, security, UI/UX, auth, Supabase, git, docs), `scripts/` (`preflight.sh`, `install-hooks.sh`, `checkpoint.sh`, `docs-check.sh`, `quick-scan.sh`), and `assets/` (`lite/`, `starter/`, `docs-templates/`).
+- `AGENTS.md` / `REMINDERS.md`: Standalone rules and paste-ready reminders for any AI tool.
+- `examples/claude-code/`: Sample `CLAUDE.md` and `settings.json` prompt hook.
 
 ## License
 MIT

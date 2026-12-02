@@ -70,6 +70,8 @@ Create only the docs the project size needs (see `project-docs.md`). Copy from `
 9. Larger projects: keep `docs/README.md` as the index so the next chat reads one file first and saves tokens.
 10. Strict scope applies to docs too: update the docs for what changed, do not rewrite or reorganize docs that were not affected.
 
+Replit projects: put the same short rules in `replit.md` in the project root (template: `assets/starter/replit.md`). The Replit Agent reads that file, not AGENTS.md.
+
 ## Snippet for the project's own AGENTS.md or CLAUDE.md
 ```
 ## Project docs

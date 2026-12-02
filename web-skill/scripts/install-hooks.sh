@@ -8,7 +8,7 @@
 # Skip on purpose: git commit --no-verify, git push --no-verify.
 # Tiny approved change straight to main: ALLOW_MAIN_PUSH=1 git push
 set -u
-SELF="$(cd "$(dirname "$0")" && pwd)"
+SELF="$(cd "$(dirname "${0//\\//}")" && pwd)"
 cd "${1:-.}" 2>/dev/null || { echo "Cannot open project path"; exit 1; }
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "Not a git repo. Run: git init"; exit 1; }
 HOOKDIR=$(git rev-parse --git-path hooks)
@@ -17,7 +17,7 @@ cp "$SELF/preflight.sh" "$HOOKDIR/preflight.sh"; chmod +x "$HOOKDIR/preflight.sh
 
 install_hook() { # name, body
   local f="$HOOKDIR/$1"
-  if [ -f "$f" ] && ! grep -q 'heavy-project-coding' "$f"; then
+  if [ -f "$f" ] && ! grep -qE 'web-skill|heavy-project-coding' "$f"; then
     echo "Skipped $1: a hook with this name already exists. Merge by hand (see $SELF/install-hooks.sh)."
     return
   fi
@@ -25,11 +25,11 @@ install_hook() { # name, body
 }
 
 install_hook pre-commit '#!/usr/bin/env bash
-# heavy-project-coding
+# web-skill
 bash "$(dirname "$0")/preflight.sh" --staged || { echo "Commit blocked. Fix the BLOCK items (git commit --no-verify skips this check, use it only on purpose)."; exit 1; }'
 
 install_hook commit-msg '#!/usr/bin/env bash
-# heavy-project-coding
+# web-skill
 msg=$(head -n1 "$1")
 case "$msg" in Merge\ *|Revert\ *|fixup!*|squash!*) exit 0;; esac
 if ! printf "%s" "$msg" | grep -qE "^(feat|fix|docs|refactor|chore|security|style|test|perf|build|ci)(\([a-z0-9_./-]+\))?: .{3,}$"; then
@@ -43,7 +43,7 @@ fi
 exit 0'
 
 install_hook pre-push '#!/usr/bin/env bash
-# heavy-project-coding
+# web-skill
 zero=0000000000000000000000000000000000000000
 while read -r lref lsha rref rsha; do
   [ -z "${lref:-}" ] && continue

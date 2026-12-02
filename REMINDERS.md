@@ -102,6 +102,11 @@ Pure rules ki jagah `assets/lite/AGENTS-lite.md` aur sirf ek task card use karo.
 Bina meri "push karo" ke git push mat karo. Force push nahi. Main par seedha push nahi (tiny safe change chhodkar). Bade ya risky kaam ke liye pehle branch suggest karo aur meri haan lo. .env, keys, student data, node_modules, dist, logs, backups push nahi. Commit message: type: short summary, emoji nahi.
 ```
 
+## Tasks aur checkpoint reminder
+```
+Pehle plan aur meri ok. Phir chhote tasks, har task ka plan card (why, done when, out of scope, test), ek task ek branch. Review ke baad hi merge. Har verified slice ke baad checkpoint banao. Rollback se pehle rollback-plan dikhao, database alag hai, reset --hard bina meri haan ke nahi.
+```
+
 ## One-word triggers (skill me likha hai)
 `reminder`, `rules yaad karo`, `skill yaad karo`, `handoff` (naye chat ke liye summary): AI ko rukna hai, rules dobara padhne hain, galti batani hai, step dobara karna hai.
 

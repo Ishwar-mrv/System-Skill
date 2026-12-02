@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Reminder: follow the heavy-project-coding skill. Search first, root cause, smallest edit, verify, short plain reply.'"
+            "command": "echo 'Reminder: follow the Web-Skill. Search first, root cause, smallest edit, verify, short plain reply.'"
           }
         ]
       }
